@@ -33,7 +33,7 @@ Used on phones and laptops during a short lunch window, often one-handed and in 
 - Shop a curated menu; build a custom sandwich with a live running price.
 - Accounts with one-click demo personas (seeded); sessions in KV, users/orders/saved sandwiches/loyalty in D1.
 - Cart plus simulated checkout: the order is saved, a confirmation and pickup time are shown, and a loyalty stamp is added — no real payment and no real inventory.
-- Catalog (menu + ingredients + prices) is authored as EDS structured content — menu items as indexed pages, ingredients as a structured `Ingredients` block — not spreadsheets; orders capture a price/build snapshot at order time. See [content-schema.md](content-schema.md).
+- Catalog (menu + ingredients + prices) is authored as DA structured content (schema-based forms delivered as JSON) — menu items as indexed `menu-item` docs, ingredients as one `ingredients` doc — not spreadsheets; orders capture a price/build snapshot at order time. See [content-schema.md](content-schema.md).
 - Installable PWA: runs as a standalone installed app (web manifest, maskable icon, brand theme color, and an offline-tolerant app shell).
 
 ## Brand Commitments

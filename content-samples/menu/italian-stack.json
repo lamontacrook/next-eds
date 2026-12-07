@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "schemaName": "menu-item",
+    "title": "The Italian Stack"
+  },
+  "data": {
+    "name": "The Italian Stack",
+    "description": "Salami, capicola, and provolone piled with hot peppers on toasted ciabatta.",
+    "image": "https://content.da.live/lamontacrook/next-eds/menu/assets/italian-stack.svg",
+    "price": 11,
+    "category": "signature",
+    "tags": "spicy, pork",
+    "special": false
+  }
+}

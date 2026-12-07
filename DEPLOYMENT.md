@@ -15,7 +15,7 @@ at the edge; EDS is the upstream content origin.**
    └────────────┬─────────────┘
                 │ fetch .plain.html
                 ▼
-   main--next-eds--AdobeDevXSC.aem.live      (EDS origin: content)
+   main--next-eds--lamontacrook.aem.live     (EDS origin: content; EDS_ORG/EDS_SITE/EDS_ENV, lib/eds/config.js)
                 │
  author publishes (main) ─► EDS push invalidation ─► purges Cloudflare by URL + cache tag
 ```
@@ -42,7 +42,7 @@ npm run dev                       # next dev (fetches .page origin by default)
 npm run preview:cf                # build Worker + run it locally under workerd
 
 # run the built Worker against the preview origin (content not yet on .live):
-npx wrangler dev --var EDS_ORIGIN:https://main--next-eds--AdobeDevXSC.aem.page
+npx wrangler dev --var EDS_ORIGIN:https://main--next-eds--lamontacrook.aem.page
 ```
 
 ## One-time Cloudflare setup

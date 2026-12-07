@@ -195,7 +195,7 @@ below). Providing only one, or either with characters outside `[a-z0-9-]`, is a 
   public regardless of which origin fetches it, so this doesn't expose anything that wasn't already
   reachable directly. If that changes (e.g. auth gets required), reconsider whether `org`/`repo` should
   be gated too.
-- **Origins** default to `main--next-eds--AdobeDevXSC.aem.{page,live}` (set as manifest `inputs` in
+- **Origins** default to `main--next-eds--lamontacrook.aem.{page,live}` (set as manifest `inputs` in
   `app.config.yaml` — `EDS_ORIGIN_PREVIEW`/`EDS_ORIGIN_LIVE`, still `final: true` so a caller can't
   override *those specific* inputs directly) when neither `org` nor `repo` is given; change the manifest
   defaults for a different default site/branch, or pass `org`+`repo` per-request as above.

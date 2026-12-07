@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MenuItem",
+  "description": "One Stacked menu item (a sandwich), authored as an EDS page under /menu/<slug> and read from /menu/query-index.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "image",
+    "price"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name. Source: meta og:title."
+    },
+    "description": {
+      "type": "string",
+      "description": "Short menu blurb. Source: meta[name=description]."
+    },
+    "image": {
+      "type": "string",
+      "format": "uri-reference",
+      "description": "Sandwich photo (author-uploaded, auto-optimized). Source: meta og:image."
+    },
+    "price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Price in USD, e.g. 11 or 11.00. Source: meta[name=price]. App coerces to integer cents."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "signature",
+        "classic",
+        "veg",
+        "seasonal"
+      ],
+      "default": "signature",
+      "description": "Grouping + filter. Source: meta[name=category]. App defaults missing/unknown to \"signature\"."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Optional labels. Source: comma-separated meta[name=tags], e.g. \"spicy, pork\"."
+    },
+    "special": {
+      "type": "boolean",
+      "default": false,
+      "description": "Featured / sandwich of the week. Source: meta[name=special] == \"true\"."
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^/menu/[a-z0-9-]+$",
+      "description": "Feed-provided page path, e.g. \"/menu/italian-stack\"."
+    },
+    "lastModified": {
+      "type": "number",
+      "description": "Feed-provided last-modified timestamp (epoch)."
+    }
+  }
+}

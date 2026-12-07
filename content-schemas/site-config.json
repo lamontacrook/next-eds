@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SiteConfig",
+  "description": "Site chrome shared by every page: footer signup copy, link groups, hours callout and legal bar. Authored once at /config/site; read by getSiteConfig() for SiteFooter.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "signup": {
+      "type": "object",
+      "title": "Newsletter signup",
+      "additionalProperties": false,
+      "required": [
+        "heading"
+      ],
+      "properties": {
+        "heading": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Signup headline."
+        },
+        "body": {
+          "type": "string",
+          "description": "One-line pitch under the headline."
+        },
+        "finePrintHtml": {
+          "type": "string",
+          "description": "Fine print under the form. Inline HTML links are allowed, e.g. a link to /privacy."
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "title": "Link groups",
+      "description": "Footer link columns, in display order.",
+      "items": {
+        "type": "object",
+        "title": "Link group",
+        "additionalProperties": false,
+        "required": [
+          "heading"
+        ],
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "Link",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "href"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "href": {
+                  "type": "string",
+                  "description": "Site-relative path (/menu) or absolute URL."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hours": {
+      "type": "object",
+      "title": "Hours callout",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "value"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "e.g. today"
+        },
+        "value": {
+          "type": "string",
+          "description": "e.g. 11:00 – 15:00"
+        }
+      }
+    },
+    "legal": {
+      "type": "object",
+      "title": "Legal bar",
+      "additionalProperties": false,
+      "required": [
+        "copyright"
+      ],
+      "properties": {
+        "copyright": {
+          "type": "string",
+          "minLength": 1
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "title": "Link",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "href"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "href": {
+                "type": "string",
+                "description": "Site-relative path (/menu) or absolute URL."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

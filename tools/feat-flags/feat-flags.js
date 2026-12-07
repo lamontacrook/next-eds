@@ -53,7 +53,7 @@ export default class FeatFlagsApp extends LitElement {
       const token = sdk && sdk.token;
       if (!token) return;
       const context = (sdk && sdk.context) || {};
-      const org = context.org || 'adobedevxsc';
+      const org = context.org || 'lamontacrook';
       const repo = context.repo || 'next-eds';
       const res = await fetch(`https://content.da.live/${org}/${repo}/.da/keys.json`, {
         headers: { authorization: `Bearer ${token}` },

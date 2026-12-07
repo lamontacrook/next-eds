@@ -12,7 +12,7 @@ Design source of truth (background, rationale, and the refactor that established
 
 ## The two runtimes
 
-**Raw EDS** — `main--next-eds--AdobeDevXSC.aem.page` (preview) / `.aem.live` (live). AEM Code Sync
+**Raw EDS** — `main--next-eds--lamontacrook.aem.page` (preview) / `.aem.live` (live). AEM Code Sync
 mirrors this repo to the EDS origin as-is — **no build step** on this side. `head.html` loads
 `scripts/aem.js` + `scripts/scripts.js` + `styles/styles.css`; `scripts.js`'s `loadPage` decorates the
 page in the browser across the three phases described in `AGENTS.md` (eager/lazy/delayed), and
@@ -133,7 +133,7 @@ Most new blocks do not need this — prefer Tier 1.
    @adobe/aem-cli up …`, see "Setup Commands" in `AGENTS.md`) and the Next dev server (`npm run dev`)
    — both default to `localhost:3000`, so run them one at a time. Confirm the same DOM in both, no
    console errors, and `data-block-status="loaded"` on the Next path. Then push the branch and
-   confirm on the pushed `<branch>--next-eds--AdobeDevXSC.aem.page` preview.
+   confirm on the pushed `<branch>--next-eds--lamontacrook.aem.page` preview.
 5. `npm run lint` (ESLint + Stylelint) before committing.
 
 ## How to add an app feature (Tier 2)

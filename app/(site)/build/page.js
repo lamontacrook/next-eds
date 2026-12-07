@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 // Explicit route: /build wins over the [...slug] catch-all. The palette is authored as the
-// Ingredients block at /config/ingredients (see docs/content-schema.md); the interactive
+// `ingredients` structured doc at /config/ingredients (see docs/content-schema.md); the interactive
 // builder is client-side.
 export default async function BuildPage() {
   const palette = await getBuilderPalette();
