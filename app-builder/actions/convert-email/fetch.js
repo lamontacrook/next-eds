@@ -3,8 +3,8 @@
 // dependency-free (URL rewriting is normalize.js's job, not this module's).
 
 const DEFAULT_ORIGINS = {
-  preview: 'https://main--next-eds--AdobeDevXSC.aem.page',
-  live: 'https://main--next-eds--AdobeDevXSC.aem.live',
+  preview: 'https://main--next-eds--lamontacrook.aem.page',
+  live: 'https://main--next-eds--lamontacrook.aem.live',
 };
 
 export function resolveOrigin(env, origins = DEFAULT_ORIGINS) {
@@ -26,7 +26,7 @@ export async function fetchPlainHtml(path = '', { env = 'preview', origins = DEF
 // baked into this deployment's own manifest defaults. `main` (the branch) is not itself
 // parameterized here — only env (preview/live) selects between .aem.page and .aem.live, same
 // as the rest of this action. Restricted to alphanumeric + hyphen — matches this deployment's
-// own default (main--next-eds--AdobeDevXSC.aem.page — GitHub org names are case-sensitive and
+// original default (main--next-eds--AdobeDevXSC.aem.page — GitHub org names are case-sensitive and
 // AdobeDevXSC is mixed-case, so this must allow uppercase too, verified against the real
 // deployed action after an earlier lowercase-only version rejected that exact org name) — so
 // org/repo can never smuggle extra path segments or a different host into the constructed

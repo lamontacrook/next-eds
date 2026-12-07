@@ -26,15 +26,21 @@ indices:
       lastModified:
         select: none
         value: parseTimestamp(headers('last-modified'), 'ddd, DD MMM YYYY hh:mm:ss GMT')
-  # Scoped catalog index for menu items authored as content pages under /menu/*. Menu items are
-  # authored via DA's schema feature (x-schema-name: menu-item), which renders fields into a
-  # .menu-item body block (not page <meta> tags), so each field below is selected directly out of
-  # that block. Selectors are anchored to the field's real `id` attribute (e.g. h3#name) via
-  # hast-util-select's :has() + adjacent-sibling combinator, so reordering fields in DA's schema
-  # editor won't break extraction. See docs/content-schema.md.
+  # Scoped catalog index for menu items: DA structured-content docs (schema `menu-item`, authored
+  # in da.live/form) under /menu/*. The published page renders the fields into a .menu-item body
+  # block (not page <meta> tags), so each field below is selected directly out of that block.
+  # Selectors are anchored to the field's real `id` attribute (e.g. h3#name) via
+  # hast-util-select's :has() + adjacent-sibling combinator, so reordering fields in the schema
+  # won't break extraction. getMenu() lists the whole catalog from this one feed; per-item detail
+  # reads the item's JSON from da-sc. See docs/content-schema.md.
   menu:
     include:
       - '/menu/**'
+    exclude:
+      # The /menu listing page itself matches /menu/** and would leak an empty row.
+      - '/menu'
+      - '/menu/index'
+      - '/config/**'
     target: /menu/query-index.json
     properties:
       lastModified:

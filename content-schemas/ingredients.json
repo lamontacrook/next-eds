@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ingredients",
+  "description": "The build-your-own ingredient palette, authored once at /config/ingredients and read as JSON by getIngredients() / getBuilderPalette().",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "title": "Ingredients",
+      "description": "One entry per ingredient. Order within a type is the order shown in the builder.",
+      "items": {
+        "type": "object",
+        "title": "Ingredient",
+        "additionalProperties": false,
+        "required": ["type", "name", "price"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["bread", "protein", "cheese", "veg", "sauce"],
+            "description": "Palette group. bread is single-select and sets the base price; every other type is a multi-select upcharge."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Display label. The app derives the stable id from it (e.g. \"Salami & Capicola\" becomes salami-capicola)."
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "USD. For bread: the base price of the build. For everything else: an additive upcharge (0 = included)."
+          },
+          "default": {
+            "type": "boolean",
+            "default": false,
+            "description": "Pre-selected when the builder opens."
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "description": "Swatch color in the builder UI, e.g. #E0B678. Presentational only."
+          }
+        }
+      }
+    }
+  }
+}

@@ -41,7 +41,9 @@ function hashId(id) {
 const brickWidth = (id) => 204 + (hashId(id) % 17);
 const brickRotation = (id) => ((hashId(id) % 19) - 9) / 10;
 
-// Fetch + parse /config/ingredients into { bread:[], protein:[], ... }. Mirrors getIngredients().
+// Fetch + parse /config/ingredients into { bread:[], protein:[], ... }. Mirrors getIngredients()'s
+// HTML path: reads either the published `ingredients` structured doc (one `.items` block per
+// ingredient, `<h3>key</h3>` | value rows) or the original Ingredients table block.
 async function fetchPalette() {
   const groups = {
     bread: [], protein: [], cheese: [], veg: [], sauce: [],
@@ -49,13 +51,22 @@ async function fetchPalette() {
   const res = await fetch(PALETTE_URL);
   if (!res.ok) throw new Error(`ingredients ${res.status}`);
   const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-  const block = doc.querySelector('.ingredients');
-  if (!block) return groups;
-  [...block.children].forEach((row) => {
-    const cells = row.children;
-    const type = (cells[0]?.textContent || '').trim().toLowerCase();
-    const name = (cells[1]?.textContent || '').trim();
-    const priceCents = toCents((cells[2]?.textContent || '').trim());
+  const text = (cell) => (cell?.textContent || '').trim();
+  const itemBlocks = [...doc.querySelectorAll('div.items')];
+  const rows = itemBlocks.length
+    ? itemBlocks.map((item) => Object.fromEntries([...item.children]
+      .map((row) => [text(row.children[0]), text(row.children[1])])))
+    : [...(doc.querySelector('.ingredients')?.children || [])].map(({ children: cells }) => ({
+      type: text(cells[0]),
+      name: text(cells[1]),
+      price: text(cells[2]),
+      default: text(cells[3]),
+      color: text(cells[4]),
+    }));
+  rows.forEach((row) => {
+    const type = (row.type || '').toLowerCase();
+    const name = row.name || '';
+    const priceCents = toCents(row.price || '');
     if (!groups[type] || !name || priceCents === null) return;
     const id = deriveId(name);
     if (!id) return;
@@ -63,8 +74,8 @@ async function fetchPalette() {
       id,
       name,
       priceCents,
-      default: (cells[3]?.textContent || '').trim().toLowerCase() === 'true',
-      color: (cells[4]?.textContent || '').trim(),
+      default: (row.default || '').toLowerCase() === 'true',
+      color: row.color || '',
     });
   });
   return groups;

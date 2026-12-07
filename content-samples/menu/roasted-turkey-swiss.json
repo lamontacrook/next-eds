@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "schemaName": "menu-item",
+    "title": "Roasted Turkey & Swiss"
+  },
+  "data": {
+    "name": "Roasted Turkey & Swiss",
+    "description": "Roasted turkey and melted Swiss with lettuce on ciabatta.",
+    "image": "https://content.da.live/lamontacrook/next-eds/menu/assets/roasted-turkey-swiss.svg",
+    "price": 9.5,
+    "category": "classic",
+    "tags": "turkey",
+    "special": false
+  }
+}

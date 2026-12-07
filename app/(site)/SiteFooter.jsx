@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { useState } from 'react';
 import './footer.css';
 
-// Global site footer (design_handoff_footer 1a/1b). Content comes from the DA-authored /footer
-// fragment (parsed by lib/eds/footer.js). Desktop: signup left, link columns right. Mobile:
-// signup first, link groups as accordions. The email signup form is rendered but UNWIRED — no
+// Global site footer (design_handoff_footer 1a/1b). Content comes from the DA `site-config` doc
+// (/config/site), falling back to the authored /footer fragment (lib/eds/siteConfig.js).
+// Desktop: signup left, link columns right. Mobile: signup first, link groups as accordions. The email signup form is rendered but UNWIRED — no
 // submit handler yet (returning to it later).
 export default function SiteFooter({ model }) {
   const [openGroup, setOpenGroup] = useState(0); // mobile accordion; first group open

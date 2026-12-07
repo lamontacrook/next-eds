@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "schemaName": "site-config",
+    "title": "Site config"
+  },
+  "data": {
+    "signup": {
+      "heading": "This week's stack, in your inbox.",
+      "body": "One email a week: the new special, and the day it lands. Unsubscribe in a tap.",
+      "finePrintHtml": "Specials only — no order receipts, no partners. See our <a href=\"/privacy\">privacy notice</a>."
+    },
+    "groups": [
+      {
+        "heading": "Order",
+        "links": [
+          {
+            "label": "Menu",
+            "href": "/menu"
+          },
+          {
+            "label": "Build your own",
+            "href": "/build"
+          },
+          {
+            "label": "Today's picks",
+            "href": "/#todays-picks"
+          },
+          {
+            "label": "Pickup times",
+            "href": "/order"
+          },
+          {
+            "label": "Gift cards",
+            "href": "/gift-cards"
+          }
+        ]
+      },
+      {
+        "heading": "The counter",
+        "links": [
+          {
+            "label": "Our story",
+            "href": "/our-story"
+          },
+          {
+            "label": "Ingredients & sourcing",
+            "href": "/sourcing"
+          },
+          {
+            "label": "Allergens",
+            "href": "/allergens"
+          },
+          {
+            "label": "Nutrition",
+            "href": "/nutrition"
+          },
+          {
+            "label": "Careers",
+            "href": "/careers"
+          }
+        ]
+      },
+      {
+        "heading": "Help",
+        "links": [
+          {
+            "label": "Order status",
+            "href": "/order-status"
+          },
+          {
+            "label": "Contact us",
+            "href": "/contact"
+          },
+          {
+            "label": "FAQ",
+            "href": "/faq"
+          },
+          {
+            "label": "Accessibility",
+            "href": "/accessibility"
+          }
+        ]
+      },
+      {
+        "heading": "About the Demo",
+        "links": [
+          {
+            "label": "Getting Started",
+            "href": "/instructions/getting-started"
+          },
+          {
+            "label": "How to Build a Block",
+            "href": "/instructions/how-to-build-a-new-block"
+          },
+          {
+            "label": "Architecture",
+            "href": "https://wovea.live/share/418a950f-7640-4c88-afa3-dbfce0e88a46"
+          }
+        ]
+      }
+    ],
+    "hours": {
+      "label": "today",
+      "value": "11:00 – 15:00"
+    },
+    "legal": {
+      "copyright": "Copyright © 2021 Adobe. All rights reserved.",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms"
+        },
+        {
+          "label": "Cookie preferences",
+          "href": "/cookie-preferences"
+        },
+        {
+          "label": "Do not sell my personal information",
+          "href": "/do-not-sell"
+        },
+        {
+          "label": "AdChoices",
+          "href": "/adchoices"
+        }
+      ]
+    }
+  }
+}

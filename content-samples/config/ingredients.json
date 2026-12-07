@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "schemaName": "ingredients",
+    "title": "Ingredients"
+  },
+  "data": {
+    "items": [
+      {
+        "type": "bread",
+        "name": "Sourdough",
+        "price": 6.5,
+        "default": true,
+        "color": "#E0B678"
+      },
+      {
+        "type": "bread",
+        "name": "Ciabatta",
+        "price": 9.25,
+        "default": false,
+        "color": "#E7C288"
+      },
+      {
+        "type": "bread",
+        "name": "Multigrain Roll",
+        "price": 9,
+        "default": false,
+        "color": "#C99C63"
+      },
+      {
+        "type": "protein",
+        "name": "Smoked Brisket",
+        "price": 4.75,
+        "default": false,
+        "color": "#8E4B33"
+      },
+      {
+        "type": "protein",
+        "name": "Roasted Turkey",
+        "price": 4,
+        "default": false,
+        "color": "#D9A273"
+      },
+      {
+        "type": "protein",
+        "name": "Salami & Capicola",
+        "price": 4.5,
+        "default": false,
+        "color": "#B04A3A"
+      },
+      {
+        "type": "protein",
+        "name": "Grilled Halloumi",
+        "price": 4.25,
+        "default": false,
+        "color": "#E8CFA0"
+      },
+      {
+        "type": "cheese",
+        "name": "Provolone",
+        "price": 1.25,
+        "default": false,
+        "color": "#F2C14E"
+      },
+      {
+        "type": "cheese",
+        "name": "Swiss",
+        "price": 1.25,
+        "default": false,
+        "color": "#EFD8A0"
+      },
+      {
+        "type": "cheese",
+        "name": "Sharp Cheddar",
+        "price": 1.5,
+        "default": false,
+        "color": "#E39A2E"
+      },
+      {
+        "type": "veg",
+        "name": "Pickles",
+        "price": 0,
+        "default": true,
+        "color": "#94A94B"
+      },
+      {
+        "type": "veg",
+        "name": "Lettuce",
+        "price": 0.75,
+        "default": false,
+        "color": "#6E8F4A"
+      },
+      {
+        "type": "veg",
+        "name": "Tomato",
+        "price": 0.75,
+        "default": false,
+        "color": "#C2452D"
+      },
+      {
+        "type": "veg",
+        "name": "Avocado",
+        "price": 2,
+        "default": false,
+        "color": "#7E9B4E"
+      },
+      {
+        "type": "sauce",
+        "name": "Pesto Mayo",
+        "price": 0,
+        "default": false,
+        "color": "#8A6A3E"
+      },
+      {
+        "type": "sauce",
+        "name": "Maple-pepper Glaze",
+        "price": 1,
+        "default": false,
+        "color": "#B98A3C"
+      },
+      {
+        "type": "sauce",
+        "name": "Dijon",
+        "price": 0,
+        "default": false,
+        "color": "#D6B54A"
+      },
+      {
+        "type": "sauce",
+        "name": "Hot Peppers",
+        "price": 0.5,
+        "default": false,
+        "color": "#C7622C"
+      }
+    ]
+  }
+}

@@ -9,8 +9,8 @@ application:
             web: 'yes'
             runtime: nodejs:20
             inputs:
-              EDS_ORIGIN_PREVIEW: https://main--next-eds--AdobeDevXSC.aem.page
-              EDS_ORIGIN_LIVE: https://main--next-eds--AdobeDevXSC.aem.live
+              EDS_ORIGIN_PREVIEW: https://main--next-eds--lamontacrook.aem.page
+              EDS_ORIGIN_LIVE: https://main--next-eds--lamontacrook.aem.live
             annotations:
               require-adobe-auth: false
               final: true
