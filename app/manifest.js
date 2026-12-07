@@ -1,3 +1,6 @@
+// Emitted as a static file by the export build.
+export const dynamic = 'force-static';
+
 export default function manifest() {
   return {
     name: 'Stacked',

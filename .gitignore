@@ -8,11 +8,8 @@ helix-importer-ui
 *.bak
 .idea
 
-# Next.js / OpenNext build artifacts
+# Next.js build artifacts
 .next
-.open-next
-.wrangler
-.dev.vars
 .env*.local
 
 # Superpowers SDD scratch (ledger, briefs, review packages)
@@ -39,3 +36,9 @@ app-builder/*.json
 
 # Generated Fastly local_server KV seed (npm run fastly:seed:local)
 fastly/local/app_kv.json
+
+# Next static export (npm run build:static) — embedded by compute-js/build.mjs
+out/
+
+# legacy Cloudflare local state
+.wrangler/

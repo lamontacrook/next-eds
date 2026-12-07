@@ -1,15 +1,17 @@
 import { notFound } from 'next/navigation';
-import { getMenuItem } from '../../../../lib/catalog.js';
-import { getCurrentUser } from '../../../../lib/session.js';
-import { getFlags } from '../../../../lib/flags.js';
+import { getMenu, getMenuItem } from '../../../../lib/catalog.js';
 import MenuItemDetail from './MenuItemDetail.jsx';
 import './menu-item.css';
 
-// getCurrentUser() reads the session cookie and getFlags() reads KV — both per-request,
-// via getCloudflareContext(), which only resolves inside a real request. Force per-request
-// rendering (same pattern as signin/page.js) so a flag toggle or sign-in/out is reflected
-// immediately instead of serving a stale prerendered shell.
-export const dynamic = 'force-dynamic';
+// Static export: one page per published menu item (menu/query-index.json). Items published
+// later appear after the next build (publish → CI rebuild). The signed-in/loyalty prompt is
+// per-visitor, so MenuItemDetail decides it client-side from /api/me.
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const items = await getMenu();
+  return items.map((item) => ({ slug: item.slug }));
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }) {
 
 export default async function MenuItemPage({ params }) {
   const { slug } = await params;
-  const [item, user, flags] = await Promise.all([getMenuItem(slug), getCurrentUser(), getFlags()]);
+  const item = await getMenuItem(slug);
   if (!item) notFound();
 
   return (
@@ -33,7 +35,7 @@ export default async function MenuItemPage({ params }) {
         <div className="menu-item-body">
           <h1 className="menu-item-name">{item.name}</h1>
           <p className="menu-item-desc">{item.description}</p>
-          <MenuItemDetail item={item} showSignInPrompt={!user && flags.loyalty} />
+          <MenuItemDetail item={item} />
         </div>
       </div>
     </main>

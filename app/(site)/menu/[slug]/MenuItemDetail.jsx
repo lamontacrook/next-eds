@@ -1,9 +1,12 @@
 'use client';
 
 import { useOrder } from '../../../../lib/order/OrderProvider.jsx';
+import { useSession } from '../../SessionProvider.jsx';
 
-export default function MenuItemDetail({ item, showSignInPrompt }) {
+export default function MenuItemDetail({ item }) {
   const { addToOrder } = useOrder();
+  const { user, flags, loaded } = useSession();
+  const showSignInPrompt = loaded && !user && flags.loyalty === true;
   return (
     <div className="menu-item-actions">
       <button

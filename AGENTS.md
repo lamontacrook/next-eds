@@ -165,6 +165,14 @@ With this information, you can construct URLs for the preview environment (same 
 - **Production Live**: `https://main--next-eds--lamontacrook.aem.live/`
 - **Feature Preview**: `https://{branch}--next-eds--lamontacrook.aem.page/`
 
+### Next.js app (Fastly Compute)
+
+The Next.js app in `app/` is built as a static export and served by a Fastly Compute router
+(`compute-js/`), which also implements `/api/*`. Build and run it locally with
+`npm run fastly:build && npm run fastly:serve`, and test it with `npm run test:compute`. See
+`DEPLOYMENT.md` and `docs/architecture/fastly-compute.md`. Never publish or activate a Fastly
+service version unless the human asks you to.
+
 ### Publishing Process
 1. Push changes to a feature branch
 2. AEM Code Sync automatically processes changes making them available on feature preview environment for that branch

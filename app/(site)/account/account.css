@@ -1,0 +1,61 @@
+.account {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-s);
+}
+
+.account-inner {
+  width: 100%;
+  max-width: 560px;
+}
+
+.account-title {
+  margin-top: 0;
+}
+
+.account-stamps {
+  font-family: var(--font-chrome);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.account-heading {
+  margin-top: var(--space-l);
+}
+
+.account-empty {
+  color: var(--text-muted);
+}
+
+.account-orders,
+.account-saved {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.account-order {
+  background: var(--surface-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-brick);
+  padding: var(--space-s) var(--space-m);
+}
+
+.account-order-main {
+  display: flex;
+  justify-content: space-between;
+  font-weight: var(--weight-bold);
+}
+
+.account-order-meta {
+  font-size: var(--body-font-size-xs);
+  color: var(--text-muted);
+}
+
+.account-order-items {
+  margin: var(--space-xs) 0 0;
+  padding-left: var(--space-m);
+}

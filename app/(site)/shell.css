@@ -85,6 +85,14 @@
   gap: 10px;
 }
 
+.shell-account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
 .shell-loyalty {
   font-family: var(--font-chrome);
   font-size: 13px;

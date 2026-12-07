@@ -36,7 +36,7 @@ const DOCS = [
   ['docs/DESIGN.md', 'Design System: Stacked'],
   ['docs/PRODUCT.md', 'Product Overview'],
   ['docs/content-schema.md', 'Content Schema (EDS structured content)'],
-  ['DEPLOYMENT.md', 'Deployment — Next.js + EDS on Cloudflare'],
+  ['DEPLOYMENT.md', 'Deployment — Next.js + EDS on Fastly Compute'],
   ['app-builder/README.md', 'Email Action — Architecture & Deploy'],
   ['docs/superpowers/specs/2026-08-18-eds-to-email-action-design.md', 'Email Action — Design Spec'],
 ];

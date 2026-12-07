@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "preview:cf": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy:cf": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "deploy:cf:preview": "opennextjs-cloudflare build && wrangler deploy --env preview",
+    "build:static": "next build",
+    "fastly:build": "npm run build:static && cd compute-js && fastly compute build",
+    "fastly:serve": "npm run fastly:seed:local && cd compute-js && fastly compute serve",
+    "fastly:publish": "cd compute-js && fastly compute publish",
+    "start": "npm run fastly:serve",
     "lint:js": "eslint .",
     "lint:css": "stylelint \"blocks/**/*.css\" \"styles/*.css\" \"app/**/*.css\" \"components/**/*.css\"",
     "lint:blocks": "node scripts/lint-blocks.mjs",
@@ -21,7 +22,8 @@
     "test:platform": "node --experimental-detect-module --test test/platform/platform.test.mjs",
     "test:platform:fastly": "node --experimental-detect-module test/fastly-platform/run.mjs",
     "fastly:seed:local": "node --experimental-detect-module scripts/seed-fastly-kv.mjs --out fastly/local/app_kv.json",
-    "fastly:seed": "node --experimental-detect-module --env-file=.env scripts/seed-fastly-kv.mjs --apply"
+    "fastly:seed": "node --experimental-detect-module --env-file=.env scripts/seed-fastly-kv.mjs --apply",
+    "test:compute": "node --experimental-detect-module --test test/compute/*.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -41,9 +43,9 @@
   },
   "devDependencies": {
     "@babel/eslint-parser": "7.29.7",
+    "@fastly/js-compute": "^3.46.0",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/hanken-grotesk": "^5.3.0",
-    "@opennextjs/cloudflare": "^1.20.0",
     "@spectrum-web-components/sidenav": "1.12.2",
     "@spectrum-web-components/theme": "1.12.2",
     "esbuild": "^0.25.10",
@@ -53,7 +55,6 @@
     "lit": "^3.3.1",
     "sharp": "^0.35.3",
     "stylelint": "17.13.0",
-    "stylelint-config-standard": "40.0.0",
-    "wrangler": "^4.105.0"
+    "stylelint-config-standard": "40.0.0"
   }
 }

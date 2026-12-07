@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useOrder } from '../../lib/order/OrderProvider.jsx';
 import { useDockSlot } from './DockSlot.jsx';
+import { useSession } from './SessionProvider.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import './shell.css';
 
@@ -60,7 +61,8 @@ function activeTab(pathname) {
   return '';
 }
 
-export default function AppShell({ children, footerModel, user, flags }) {
+export default function AppShell({ children, footerModel }) {
+  const { user, flags } = useSession();
   const pathname = usePathname() || '/';
   const active = activeTab(pathname);
   const { orderCount } = useOrder();
@@ -90,8 +92,10 @@ export default function AppShell({ children, footerModel, user, flags }) {
                   {`★ ${user.loyalty_stamps}`}
                 </span>
               )}
-              <span className="shell-avatar" aria-hidden="true">{user.avatar_initials}</span>
-              <span className="shell-user-name">{user.name.split(' ')[0]}</span>
+              <Link href="/account" className="shell-account-link" title="Your account">
+                <span className="shell-avatar" aria-hidden="true">{user.avatar_initials}</span>
+                <span className="shell-user-name">{user.name.split(' ')[0]}</span>
+              </Link>
               <form action="/api/auth/signout" method="POST" className="shell-signout-form">
                 <button type="submit" className="shell-signout">Sign out</button>
               </form>

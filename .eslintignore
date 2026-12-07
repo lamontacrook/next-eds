@@ -5,14 +5,21 @@ helix-importer-ui
 # Next.js app surface (uses JSX / Next runtime; not linted by the EDS airbnb config)
 app
 lib
-middleware.js
 next.config.mjs
-open-next.config.ts
 .next
-.open-next
+out
+
+# Fastly Compute build output (generated bundle + embedded static export)
+compute-js/build
+compute-js/bin
+compute-js/pkg
 
 # App Builder sub-project (own ESM toolchain; not linted by the EDS airbnb config)
 app-builder
 
 # vendored/generated bundles (no build step at serve time)
 deps
+
+# D1 spike prototypes (docs/architecture/d1-spike-report.md); throwaway, not app code
+spike
+fastly/spike-hello

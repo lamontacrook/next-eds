@@ -1,18 +1,24 @@
-name: Deploy Cloudflare Worker
+name: Build Fastly Compute package
 
-# Deploys the OpenNext-built Worker to Cloudflare on every push to main, and on demand.
+# D1 = B: the site is a Next.js static export (out/) embedded in a Fastly Compute package
+# (compute-js/), which also serves /api/*. This job proves every push builds: lint, unit tests,
+# `next build` (static export, reads EDS content at build time) and the Compute Wasm.
+#
+# Publishing to the Fastly service is deliberately NOT automated yet (T5.1): it needs a
+# least-privilege FASTLY_API_TOKEN secret, the KV Store entitlement, and the cutover plan.
+# Manual publish: `npm run fastly:build && npm run fastly:publish`. See DEPLOYMENT.md.
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
-# Never run two deploys at once.
 concurrency:
-  group: deploy-worker
+  group: build-compute-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,8 +27,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build (OpenNext) and deploy
-        run: npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - run: npm run lint
+      - run: npm run test:platform
+      - run: npm run test:compute
+      - run: node --test test/catalog/*.test.mjs
+      - name: Static export (next build)
+        run: npm run build:static
+      - name: Compute package (Wasm)
+        # build.mjs is what `fastly compute build` runs; calling it directly avoids
+        # installing the Fastly CLI just to compile.
+        working-directory: compute-js
+        run: node build.mjs && ls -l bin/main.wasm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: next-eds-compute
+          path: compute-js/bin/main.wasm
+          retention-days: 7

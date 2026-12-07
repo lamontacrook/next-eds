@@ -1,25 +1,23 @@
 import { OrderProvider } from '../../lib/order/OrderProvider.jsx';
 import { getSiteConfig } from '../../lib/eds/siteConfig.js';
-import { getCurrentUser } from '../../lib/session.js';
-import { getFlags } from '../../lib/flags.js';
 import { DockSlotProvider } from './DockSlot.jsx';
+import { SessionProvider } from './SessionProvider.jsx';
 import AppShell from './AppShell.jsx';
 
-// Redesigned app shell for all content routes. Fetches the footer model (DA `site-config` doc at
-// /config/site, falling back to the authored /footer fragment — lib/eds/siteConfig.js) plus the
-// signed-in user and feature flags, and passes the resulting models to the shell so a global
-// footer and the header's signed-in/loyalty state render on every non-chromeless page.
+// Redesigned app shell for all content routes. Fetches the footer model at build time (DA
+// `site-config` doc at /config/site, falling back to the authored /footer fragment —
+// lib/eds/siteConfig.js) so a global footer renders on every non-chromeless page. The
+// signed-in user and feature flags are per-request, so SessionProvider loads them client-side
+// from /api/me (the site is a static export served by Fastly Compute).
 export default async function SiteLayout({ children }) {
-  const [footerModel, user, flags] = await Promise.all([
-    getSiteConfig(),
-    getCurrentUser(),
-    getFlags(),
-  ]);
+  const footerModel = await getSiteConfig();
   return (
-    <OrderProvider>
-      <DockSlotProvider>
-        <AppShell footerModel={footerModel} user={user} flags={flags}>{children}</AppShell>
-      </DockSlotProvider>
-    </OrderProvider>
+    <SessionProvider>
+      <OrderProvider>
+        <DockSlotProvider>
+          <AppShell footerModel={footerModel}>{children}</AppShell>
+        </DockSlotProvider>
+      </OrderProvider>
+    </SessionProvider>
   );
 }

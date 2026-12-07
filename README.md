@@ -5,18 +5,21 @@ Your project's description...
 
 This project renders AEM Edge Delivery content through **Next.js App Router + React Server
 Components** instead of the native client-side `aem.js` decoration. EDS remains the headless
-content/authoring source (Docs/DA, sidekick, `.page`/`.live` unchanged); a Cloudflare Worker
-fronts EDS and renders at the edge. See [DEPLOYMENT.md](./DEPLOYMENT.md) for the full picture.
+content/authoring source (Docs/DA, sidekick, `.page`/`.live` unchanged). Next renders a static
+export from EDS at build time, served with the app's API by Fastly Compute (`compute-js/`). See
+[DEPLOYMENT.md](./DEPLOYMENT.md) for the full picture.
 
 - Content blocks are portable, vanilla OOTB blocks — `blocks/<name>/<name>.js` (`decorate()`) +
   `<name>.css`, no `.jsx`. They render natively via `aem.js` on the raw EDS URL, and via the
   `LegacyBlock` bridge in Next; the registry in [`lib/registry.js`](lib/registry.js) is a
   deliberately rare escape hatch (two entries today: `todays-pick`, `dock-ctas`). App features
-  (auth, cart, menu, builder, flags) are RSC under `app/` + `lib/`. See
+  (auth, cart, menu, builder, flags) live under `app/` + `lib/`, with their API in `compute-js/`. See
   [`docs/architecture/blocks-and-rsc.md`](docs/architecture/blocks-and-rsc.md) for the full
   two-tier convention.
 - The EDS parse layer is in [`lib/eds/`](lib/eds) (fetch → parse → render).
-- Requires Node 18+ (`nvm use 22`). Run locally with `npm run dev`; deploy with `npm run deploy:cf`.
+- Requires Node 22 (`nvm use 22`) and the Fastly CLI. Run locally with
+  `npm run fastly:build && npm run fastly:serve` (or `npm run dev` alongside it); deploy with
+  `npm run fastly:publish`.
 
 ## Environments
 - Preview: https://main--{repo}--{owner}.aem.page/

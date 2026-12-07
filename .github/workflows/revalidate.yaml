@@ -2,9 +2,11 @@ name: Revalidate on publish
 
 # Edge Delivery sends resource-published / resource-unpublished events to this repo as
 # repository_dispatch. We turn the published path into a page slug and call the app's
-# /api/revalidate, which runs revalidateTag(page:<slug>) — clearing that page's Next data cache —
-# and, on Fastly, soft-purges the page's surrogate keys (page-<slug>, + catalog / site-config)
-# so the next request re-renders from fresh content. See docs/architecture/fastly-platform.md.
+# /api/revalidate (Fastly Compute, compute-js/src/api.js), which soft-purges the page's surrogate
+# keys (page-<slug>, + catalog for menu/ingredients, + site-config for nav/footer/config/site).
+# The pages themselves are a static export embedded in the Compute package, so new or changed
+# content goes live with the next build + publish (T5.1 CI); the purge clears any edge-cached
+# copies. See docs/architecture/fastly-compute.md.
 #
 # workflow_dispatch adds a manual "Run workflow" button (Actions tab) that takes the same
 # path. Pass a single path to revalidate one page, or `*` (or `/*` / `all`) to revalidate
@@ -12,6 +14,7 @@ name: Revalidate on publish
 #
 # SITE_URL (repo/env variable) selects the deployment to revalidate; defaults to the current
 # production host. Set it to https://next-eds.edgecompute.app at the Fastly cutover.
+# EDS_ORG / EDS_SITE (repo variables) select the content repo for the `*` fan-out.
 on:
   repository_dispatch:
     types:
@@ -39,9 +42,9 @@ jobs:
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
           RESOURCE_PATH: ${{ github.event.client_payload.path || inputs.path }}
           SITE_URL: ${{ vars.SITE_URL || 'https://nxtjs.page' }}
-          # Canonical list of published pages. Override via repo/env variable if the
-          # site slug changes; defaults to the live query-index feed.
-          QUERY_INDEX_URL: ${{ vars.QUERY_INDEX_URL || 'https://main--next-eds--adobedevxsc.aem.live/query-index.json' }}
+          # Canonical list of published pages: QUERY_INDEX_URL if set, else the query-index
+          # feed of main--<EDS_SITE>--<EDS_ORG> (default lamontacrook/next-eds).
+          QUERY_INDEX_URL: ${{ vars.QUERY_INDEX_URL || format('https://main--{0}--{1}.aem.live/query-index.json', vars.EDS_SITE || 'next-eds', vars.EDS_ORG || 'lamontacrook') }}
         run: |
           set -euo pipefail
 

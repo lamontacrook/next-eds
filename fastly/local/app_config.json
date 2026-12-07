@@ -1,4 +1,6 @@
 {
   "EDS_ORIGIN": "https://main--next-eds--lamontacrook.aem.live",
+  "EDS_ORG": "lamontacrook",
+  "EDS_SITE": "next-eds",
   "FASTLY_SERVICE_ID": "local-test-service"
 }

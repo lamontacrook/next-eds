@@ -13,10 +13,11 @@ export async function generateMetadata({ params }) {
   return buildMetadata((slug ?? []).join('/'));
 }
 
-// Pre-render every published page at build time from the EDS query-index feed (SSG). Pages
-// not in the feed (or added later) still resolve on demand via ISR, since dynamicParams
-// defaults to true. fetchQueryIndex pages through the whole feed, so every published page is
-// prerendered even once the site outgrows one query-index window.
+// Static export: every published page in the EDS query-index feed is rendered at build time
+// (fetchQueryIndex pages through the whole feed). Pages published later appear after the next
+// build (publish → CI rebuild); anything else is the export's 404.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const map = await fetchQueryIndex();
   // Map keys are normalized paths ('/', '/foo/bar'); turn each into a slug segment array.
