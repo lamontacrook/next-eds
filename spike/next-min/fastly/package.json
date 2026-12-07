@@ -1,0 +1,10 @@
+{
+  "name": "next-min-fastly-spike-compute",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@fastly/js-compute": "^3.46.0",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.25.0"
+  }
+}

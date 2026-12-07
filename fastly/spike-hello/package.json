@@ -1,0 +1,13 @@
+{
+  "name": "next-eds-spike-hello",
+  "private": true,
+  "type": "module",
+  "description": "T0.3 acceptance: Fastly Compute hello-world that reaches the eds and dasc backends",
+  "scripts": {
+    "build": "js-compute-runtime src/index.js bin/main.wasm",
+    "serve": "fastly compute serve"
+  },
+  "devDependencies": {
+    "@fastly/js-compute": "^3.0.0"
+  }
+}

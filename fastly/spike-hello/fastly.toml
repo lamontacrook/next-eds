@@ -1,0 +1,23 @@
+# T0.3 hello-world. Backend/store names match service s9U68HxP0PUjixPJKtasxM (draft v1).
+manifest_version = 3
+name = "next-eds-spike-hello"
+language = "javascript"
+
+[scripts]
+  build = "npm run build"
+
+[local_server]
+  [local_server.backends]
+    [local_server.backends.eds]
+      url = "https://main--next-eds--lamontacrook.aem.live/"
+      override_host = "main--next-eds--lamontacrook.aem.live"
+    [local_server.backends.dasc]
+      url = "https://da-sc.adobeaem.workers.dev/"
+      override_host = "da-sc.adobeaem.workers.dev"
+
+  [local_server.config_stores.app_config]
+    format = "inline-toml"
+    [local_server.config_stores.app_config.contents]
+      EDS_ORG = "lamontacrook"
+      EDS_SITE = "next-eds"
+      EDS_ENV = "live"
