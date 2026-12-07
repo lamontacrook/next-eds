@@ -1,0 +1,353 @@
+/* header and nav layout */
+header .nav-wrapper {
+  background-color: var(--background-color);
+  width: 100%;
+  z-index: 2;
+  position: fixed;
+  top: 0;
+  transition: background-color var(--duration-base) var(--ease-standard),
+    backdrop-filter var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+
+  /* persistent 3px orange accent strip, matching the app shell's .accent-strip */
+  border-bottom: 3px solid var(--primary);
+}
+
+/* once scrolled: translucent blurred bar (accent strip stays orange) */
+header .nav-wrapper.is-scrolled {
+  background-color: rgb(255 255 255 / 85%);
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+header nav {
+  box-sizing: border-box;
+  display: grid;
+  grid-template:
+    'hamburger brand tools' var(--nav-height)
+    'sections sections sections' 1fr / auto 1fr auto;
+  align-items: center;
+  gap: 0 24px;
+  margin: auto;
+  max-width: 1248px;
+  height: var(--nav-height);
+  padding: 0 24px;
+  font-family: var(--body-font-family);
+}
+
+header nav[aria-expanded='true'] {
+  grid-template:
+    'hamburger brand' var(--nav-height)
+    'sections sections' 1fr
+    'tools tools' var(--nav-height) / auto 1fr;
+  overflow-y: auto;
+  min-height: 100dvh;
+}
+
+header nav p {
+  margin: 0;
+  line-height: 1;
+}
+
+header nav a:any-link {
+  color: currentcolor;
+}
+
+/* hamburger */
+header nav .nav-hamburger {
+  grid-area: hamburger;
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+header nav .nav-hamburger button {
+  height: 22px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background-color: transparent;
+  color: inherit;
+  overflow: initial;
+  text-overflow: initial;
+  white-space: initial;
+}
+
+header nav .nav-hamburger-icon,
+header nav .nav-hamburger-icon::before,
+header nav .nav-hamburger-icon::after {
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  width: 20px;
+}
+
+header nav .nav-hamburger-icon::before,
+header nav .nav-hamburger-icon::after {
+  content: '';
+  position: absolute;
+  background: currentcolor;
+}
+
+header nav[aria-expanded='false'] .nav-hamburger-icon,
+header nav[aria-expanded='false'] .nav-hamburger-icon::before,
+header nav[aria-expanded='false'] .nav-hamburger-icon::after {
+  height: 2px;
+  border-radius: 2px;
+  background: currentcolor;
+}
+
+header nav[aria-expanded='false'] .nav-hamburger-icon::before {
+  top: -6px;
+}
+
+header nav[aria-expanded='false'] .nav-hamburger-icon::after {
+  top: 6px;
+}
+
+header nav[aria-expanded='true'] .nav-hamburger-icon {
+  height: 22px;
+}
+
+header nav[aria-expanded='true'] .nav-hamburger-icon::before,
+header nav[aria-expanded='true'] .nav-hamburger-icon::after {
+  top: 3px;
+  left: 1px;
+  transform: rotate(45deg);
+  transform-origin: 2px 1px;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+header nav[aria-expanded='true'] .nav-hamburger-icon::after {
+  top: unset;
+  bottom: 3px;
+  transform: rotate(-45deg);
+}
+
+/* brand — orange square mark + wordmark, matching the app shell's .brand-square/.brand-word */
+header .nav-brand {
+  grid-area: brand;
+  font-family: var(--font-chrome);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+header nav .nav-brand a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: currentcolor;
+}
+
+header nav .nav-brand a::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--primary);
+  box-shadow: var(--shadow-square-glow);
+}
+
+header nav .nav-brand img {
+  width: 128px;
+  height: auto;
+}
+
+/* tools — authored as a plain link (DA strips class attributes from raw-authored anchors),
+   so the pill look is applied structurally here rather than depending on a `.button`
+   class surviving authoring. Outlined pill matching the app shell's .signin-pill: hairline
+   border, transparent fill, dark ink; hover shifts to the accent. (Declared before
+   .nav-sections so ascending specificity order holds.) */
+header nav .nav-tools {
+  grid-area: tools;
+}
+
+header nav .nav-tools p {
+  margin: 0;
+}
+
+header nav .nav-tools a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 16px;
+  border: var(--hairline) solid var(--border-strong);
+  border-radius: var(--radius-button);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-chrome);
+  font-weight: 500;
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+header nav .nav-tools a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* sections — the authored nav list. header.js (stock EDS) renders the nav items as
+   .nav-sections .default-content-wrapper > ul > li > a, so styling targets that real
+   structure. On mobile the list stacks inside the hamburger drawer; on desktop it's a
+   horizontal bar. */
+header nav .nav-sections {
+  grid-area: sections;
+  flex: 1 1 auto;
+  display: none;
+  visibility: hidden;
+}
+
+header nav[aria-expanded='true'] .nav-sections {
+  display: block;
+  visibility: visible;
+  align-self: start;
+}
+
+header .nav-sections .default-content-wrapper > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-chrome);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+header .nav-sections .default-content-wrapper > ul > li {
+  padding: var(--space-s) 0;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+header .nav-sections .default-content-wrapper > ul > li > a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+header .nav-sections .default-content-wrapper > ul > li > a:hover {
+  color: var(--text-primary);
+}
+
+/* nested dropdown list (nav-drop) — simple indented sublist on mobile */
+header .nav-sections .default-content-wrapper > ul > li > ul {
+  list-style: none;
+  margin: var(--space-2xs) 0 0;
+  padding: 0 0 0 var(--space-s);
+  font-weight: 400;
+}
+
+/* On mobile the bottom tab bar (blocks/tab-bar) carries navigation, so the header drops the
+   hamburger and its drawer — leaving a compact brand + Sign in bar, matching the app shell's
+   mobile header. */
+@media (width < 900px) {
+  header nav .nav-hamburger {
+    display: none;
+    visibility: hidden;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections {
+    display: none;
+    visibility: hidden;
+  }
+}
+
+@media (width >= 900px) {
+  header nav .nav-hamburger {
+    display: none;
+    visibility: hidden;
+  }
+
+  header nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 0 32px;
+    max-width: 1264px;
+    padding: 0 32px;
+  }
+
+  header nav[aria-expanded='true'] {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  header nav .nav-sections {
+    display: block;
+    visibility: visible;
+  }
+
+  /* desktop nav is always aria-expanded='true' (header.js), which otherwise triggers the
+     mobile drawer's align-self: start — re-center the links in the horizontal bar. Matches the
+     specificity of that rule so this (later) declaration wins. */
+  header nav[aria-expanded='true'] .nav-sections {
+    align-self: center;
+  }
+
+  /* over a hero, the unscrolled desktop nav is transparent with light text. Detected with
+     :has() so it's correct at first paint (no JS flag, no white flash). */
+  body:has(main > .section:first-of-type .hero) header .nav-wrapper:not(.is-scrolled) {
+    background-color: transparent;
+  }
+
+  /* desktop: horizontal nav bar */
+  header .nav-sections .default-content-wrapper > ul {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    white-space: nowrap;
+  }
+
+  header .nav-sections .default-content-wrapper > ul > li {
+    position: relative;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  header .nav-sections .default-content-wrapper > ul > li > a {
+    position: relative;
+  }
+
+  /* animated underline (grows from left on hover/focus) — Punch, the one loud brand touch. */
+  header .nav-sections .default-content-wrapper > ul > li > a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--brand-punch);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+
+  header .nav-sections .default-content-wrapper > ul > li > a:hover::after,
+  header .nav-sections .default-content-wrapper > ul > li > a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* light desktop nav text over the hero — top-level bar only. Placed after the base color
+   rules to satisfy specificity order. */
+@media (width >= 900px) {
+  body:has(main > .section:first-of-type .hero) header .nav-wrapper:not(.is-scrolled) .nav-brand a,
+  body:has(main > .section:first-of-type .hero) header .nav-wrapper:not(.is-scrolled) .nav-sections a {
+    color: var(--text-inverse);
+  }
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  header .nav-sections .default-content-wrapper > ul > li > a::after {
+    transition: none;
+  }
+}

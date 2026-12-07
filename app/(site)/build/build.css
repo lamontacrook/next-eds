@@ -1,0 +1,289 @@
+/* Stacked builder (3b) — assemble a sandwich; the stack, count, and running total update with
+   every tap. Mobile-first; centered column on desktop. See design_handoff README 3b. */
+
+.builder {
+  min-height: 100dvh;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+/* ---- Header ---- */
+.builder-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: env(safe-area-inset-top);
+  background: var(--nav-bg);
+  backdrop-filter: saturate(160%) blur(12px);
+}
+
+.builder-header-inner {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 14px;
+}
+
+.builder-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 44px;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.builder-title {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-chrome);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.builder-clear {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font-family: var(--font-chrome);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* ---- Live stack preview (sticky under header) ---- */
+.builder-preview {
+  position: sticky;
+  top: calc(52px + env(safe-area-inset-top));
+  z-index: 10;
+  padding: 20px 22px 14px;
+  background-color: var(--surface-raised);
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-bottom: var(--hairline) solid var(--border);
+}
+
+.stack-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 90px;
+  justify-content: flex-end;
+}
+
+.stack-brick {
+  width: var(--brick-w);
+  height: 15px;
+  background-color: var(--brick-color);
+  border-radius: 7px;
+  transform: rotate(var(--brick-rot));
+  animation: brick-land var(--duration-land) var(--ease-land) both;
+}
+
+.stack-brick-base {
+  height: 20px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-brick-base);
+}
+
+.stack-brick:first-child {
+  height: 20px;
+  border-radius: 10px;
+}
+
+@keyframes brick-land {
+  from {
+    opacity: 0;
+    transform: translateY(6px) rotate(var(--brick-rot));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--brick-rot));
+  }
+}
+
+.preview-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: var(--hairline) solid var(--border);
+}
+
+.preview-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.preview-total {
+  font-family: var(--font-content);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--text-primary);
+}
+
+/* ---- Ingredient groups ---- */
+.ing-group {
+  padding: 20px 22px 8px;
+}
+
+.ing-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.ing-group-label {
+  font-family: var(--font-content);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--text-primary);
+}
+
+.ing-group-note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+.ing-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px 0 11px;
+  border: var(--hairline) solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  cursor: pointer;
+  transition: background-color var(--duration-state) var(--ease-standard),
+    border-color var(--duration-state) var(--ease-standard);
+}
+
+.pill-on {
+  background-color: var(--primary-tint);
+  border-color: var(--primary-tint-border);
+}
+
+.pill-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background-color: var(--brick-color);
+}
+
+.pill-name {
+  font-family: var(--font-chrome);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.pill-price {
+  font-family: var(--font-chrome);
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.pill-check {
+  font-family: var(--font-chrome);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--primary-deep);
+}
+
+/* ---- Docked total + Add to order ---- */
+.builder-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  background: var(--nav-bg);
+  backdrop-filter: saturate(160%) blur(12px);
+  border-top: var(--hairline) solid var(--border);
+}
+
+.dock-total {
+  display: flex;
+  flex-direction: column;
+}
+
+.dock-total-cap {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.dock-total-val {
+  font-family: var(--font-content);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--text-primary);
+}
+
+.dock-add {
+  flex: 1.2;
+  min-height: 52px;
+  margin-left: auto;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+/* ---- Color overrides (beat global teal a:any-link) ---- */
+.builder a.builder-back { color: var(--text-primary); }
+
+.builder .builder-back:focus-visible,
+.builder .builder-clear:focus-visible,
+.builder .pill:focus-visible,
+.builder .dock-add:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-brick {
+    animation: none;
+  }
+}
+
+/* ---- Desktop: centered column ---- */
+@media (width >= 640px) {
+  .builder {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .builder-dock {
+    padding-inline: max(22px, calc((100% - 560px) / 2));
+  }
+}

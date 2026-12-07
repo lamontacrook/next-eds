@@ -1,0 +1,18 @@
+helix-importer-ui
+*.min.js
+**/*.jsx
+
+# Next.js app surface (uses JSX / Next runtime; not linted by the EDS airbnb config)
+app
+lib
+middleware.js
+next.config.mjs
+open-next.config.ts
+.next
+.open-next
+
+# App Builder sub-project (own ESM toolchain; not linted by the EDS airbnb config)
+app-builder
+
+# vendored/generated bundles (no build step at serve time)
+deps

@@ -1,0 +1,151 @@
+/* EDS base element styles — distilled from the AEM boilerplate styles.css.
+   Tokens come from tokens/*.css; this file applies them to raw elements. */
+
+body {
+  margin: 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0.8em;
+  margin-bottom: 0.25em;
+  font-family: var(--heading-font-family);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  scroll-margin: 40px;
+}
+
+h1 { font-size: var(--heading-font-size-xxl); }
+h2 { font-size: var(--heading-font-size-xl); }
+h3 { font-size: var(--heading-font-size-l); }
+h4 { font-size: var(--heading-font-size-m); }
+h5 { font-size: var(--heading-font-size-s); }
+h6 { font-size: var(--heading-font-size-xs); }
+
+p, dl, ol, ul, pre, blockquote {
+  margin-top: 0.8em;
+  margin-bottom: 0.25em;
+}
+
+code, pre {
+  font-family: var(--fixed-font-family);
+  font-size: var(--body-font-size-s);
+}
+
+pre {
+  padding: var(--space-s);
+  border-radius: 8px;
+  background-color: var(--light-color);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+input, textarea, select, button {
+  font: inherit;
+}
+
+/* ---- Buttons (boilerplate pill button) ---- */
+a.button:any-link,
+button.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0;
+  border: var(--border-width-emphasis) solid transparent;
+  border-radius: var(--radius-brick);
+  padding: 0.7em 1.4em;
+  font: inherit;
+  font-weight: var(--weight-medium);
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-snap) var(--ease-snap),
+              transform var(--duration-snap) var(--ease-snap);
+}
+
+a.button.primary, button.button.primary {
+  border-color: transparent;
+  background-color: var(--brand-punch);
+  color: var(--on-punch);
+  box-shadow: var(--shadow-brick);
+}
+
+a.button.primary:hover, button.button.primary:hover {
+  background-color: var(--brand-punch-deep);
+}
+
+/* the snap-settle: the brick drops into its compressed shadow on press */
+a.button.primary:active, button.button.primary:active {
+  transform: translateY(3px);
+  box-shadow: var(--shadow-brick-pressed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.button.primary:active, button.button.primary:active { transform: none; }
+}
+
+a.button.secondary, button.button.secondary {
+  border-color: var(--text-color);
+  background-color: transparent;
+  color: var(--text-color);
+}
+
+a.button.secondary:hover, button.button.secondary:hover {
+  border-color: var(--dark-color);
+  background-color: var(--light-color);
+  color: var(--dark-color);
+}
+
+a.button.accent, button.button.accent {
+  border-color: var(--link-color);
+  background-color: var(--link-color);
+  color: var(--background-color);
+}
+
+a.button.accent:hover, button.button.accent:hover {
+  border-color: var(--link-hover-color);
+  background-color: var(--link-hover-color);
+}
+
+a.button[aria-disabled="true"], button.button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+  background-color: var(--light-color);
+  border-color: var(--light-color);
+  color: var(--dark-color);
+}
+
+.icon {
+  display: inline-block;
+  height: 24px;
+  width: 24px;
+}
+
+.icon img {
+  height: 100%;
+  width: 100%;
+}

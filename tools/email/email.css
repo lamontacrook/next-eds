@@ -1,0 +1,66 @@
+/*
+ * Layout only. Colors, typography, and the list itself come from Spectrum 2 (<sp-theme>,
+ * <sp-sidenav>) — this file intentionally carries none of the Stacked site's own brand
+ * palette. --spectrum-* custom properties are set by <sp-theme> (a descendant in the
+ * composed tree) and inherit down through this shadow root and email-preview's nested one.
+ */
+
+:host {
+  display: block;
+  padding: 24px;
+  background: var(--spectrum-gray-50, #fff);
+}
+
+sp-theme {
+  display: block;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  color: var(--spectrum-gray-800, #2a2520);
+}
+
+.lede {
+  margin: 0 0 20px;
+  color: var(--spectrum-gray-600, #6b6156);
+}
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+sp-sidenav {
+  flex: 0 0 240px;
+}
+
+.empty {
+  flex: 0 0 240px;
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--spectrum-gray-600, #6b6156);
+}
+
+.preview {
+  flex: 1;
+  min-height: 400px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid var(--spectrum-gray-200, rgb(60 45 25 / 10%));
+  border-radius: 10px;
+}
+
+.status {
+  padding: 16px;
+  font-size: 14px;
+  color: var(--spectrum-gray-600, #6b6156);
+}
+
+.msg {
+  min-height: 18px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--spectrum-red-1000, #b4232f);
+}

@@ -1,0 +1,54 @@
+.steps .steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-s);
+}
+
+.steps .steps-step {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: flex-start;
+  padding: 20px;
+  border: var(--border-width) solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+}
+
+.steps .steps-num {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-round);
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--weight-bold);
+  font-size: 14px;
+}
+
+.steps .steps-title p {
+  margin: 0;
+  font-weight: var(--weight-bold);
+}
+
+.steps .steps-desc p {
+  margin: var(--space-2xs) 0 0;
+  color: var(--text-muted);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+@media (width >= 900px) {
+  .steps .steps-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .steps .steps-step {
+    flex-direction: column;
+  }
+}

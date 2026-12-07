@@ -1,0 +1,119 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+
+  /* border-box so min-height (incl. the 92vh first-hero override) is the TOTAL height —
+     otherwise the large top/bottom padding is added on top, making the hero overflow the
+     viewport and clipping the bottom-aligned content. */
+  box-sizing: border-box;
+  min-height: 360px;
+  padding: var(--space-xl) var(--gutter) var(--space-l);
+  overflow: hidden;
+}
+
+/* Full-bleed hero layout (breaking out of the content-width cap, sizing the first hero,
+   sliding it under the nav) lives in styles/styles.css next to the section rules it
+   overrides. This file keeps hero-internal styling only. */
+
+/* picture sits behind everything; the scrim sits between it and the text.
+   Selectors target .hero descendants so they work for both the native EDS
+   markup and the React .hero-content structure. The negative inset gives the
+   image room to drift for the parallax effect without exposing edges. */
+.hero picture {
+  position: absolute;
+  inset: -20% 0;
+  z-index: -2;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  /* Dark scrim so the bottom-aligned hero text stays legible over the picture.
+     Bottom-weighted (text sits at the bottom) so the vibrant image stays bright up top. */
+  background: linear-gradient(
+    to top,
+    rgb(26 23 20 / 82%) 0%,
+    rgb(26 23 20 / 45%) 42%,
+    rgb(26 23 20 / 8%) 100%
+  );
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.hero h1 {
+  margin: 0;
+  color: var(--text-inverse);
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: var(--leading-tight);
+}
+
+.hero p {
+  margin: var(--space-xs) 0 0;
+  max-width: 560px;
+
+  /* Light text on the dark scrim. (--slate-200 was remapped to a faint border fill in the
+     redesigned palette, which rendered this tagline invisible.) */
+  color: rgb(255 255 255 / 88%);
+  line-height: 1.5;
+}
+
+/* the <p> that only wraps the background picture must not add spacing */
+.hero p:has(picture) {
+  margin: 0;
+  max-width: none;
+}
+
+/* call-to-action row */
+.hero p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-m);
+  max-width: none;
+}
+
+.hero p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7em 1.5em;
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.hero p:last-child a:first-child {
+  background-color: var(--accent-blue);
+  color: var(--text-inverse);
+}
+
+.hero p:last-child a:last-child {
+  background-color: rgb(255 255 255 / 12%);
+  color: var(--text-inverse);
+  border: var(--border-width) solid rgb(255 255 255 / 50%);
+}
+
+.hero p:last-child a:first-child:hover {
+  background-color: var(--link-hover-color);
+}
+
+@media (width >= 900px) {
+  .hero {
+    padding: var(--space-2xl) var(--gutter-wide) var(--space-l);
+    min-height: 420px;
+  }
+}

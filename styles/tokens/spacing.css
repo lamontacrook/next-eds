@@ -1,0 +1,73 @@
+/* Stacked redesign — spacing, layout, radius, elevation & motion.
+   4px grid. Hairlines 0.5px. Radii: bricks 3–5px · buttons 8–10px · cards 14px · wells 16–20px
+   · pills 9999px. See design_handoff_stacked_home/README.md. Legacy names re-pointed. */
+
+:root {
+  --brick-unit: 4px;             /* modular grid base */
+
+  /* spacing scale (4px grid) */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-s: 12px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* layout */
+  --shell-max: 1280px;           /* desktop home column */
+  --shell-gutter: 64px;          /* desktop L/R page padding */
+  --content-width: 1152px;       /* legacy alias (shell-max minus gutters) */
+  --nav-width: 1280px;
+  --nav-height: 52px;            /* mobile app header; desktop header is 44px in the shell */
+  --header-height-desktop: 44px;
+  --gutter: 22px;
+  --gutter-wide: 64px;
+  --hairline: 0.5px;
+
+  /* radii */
+  --radius-brick-sm: 3px;
+  --radius-brick: 4px;           /* a brick */
+  --radius-brick-lg: 5px;
+  --radius-button: 8px;
+  --radius-chip: 10px;
+  --radius-input: 10px;
+  --radius-card: 14px;
+  --radius-well: 16px;
+  --radius-well-lg: 20px;
+  --radius-pill: 9999px;
+  --radius-round: 50%;
+  --radius-screen: 34px;         /* phone screen inside a 44px bezel (frame prop) */
+
+  /* borders */
+  --border-width: 0.5px;
+  --border-width-emphasis: 1px;
+  --border-brick: 0.5px;
+
+  /* elevation */
+  --shadow-none: none;
+  --shadow-card: 0 8px 28px rgba(60, 45, 25, 0.07);
+  --shadow-card-hover: 0 8px 28px rgba(60, 45, 25, 0.09);
+  --shadow-brick-lift: 0 1px 4px rgba(60, 45, 25, 0.10);
+  --shadow-brick-base: 0 5px 14px rgba(60, 45, 25, 0.14);
+  --shadow-primary: 0 4px 14px rgba(255, 122, 0, 0.28);
+  --shadow-square-glow: 0 2px 8px rgba(255, 122, 0, 0.35);
+  /* legacy aliases */
+  --shadow-sm: var(--shadow-brick-lift);
+  --shadow-brick: var(--shadow-card);
+  --shadow-brick-pressed: var(--shadow-brick-lift);
+  --shadow-pop: var(--shadow-card-hover);
+
+  /* motion */
+  --ease-standard: ease;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-land: cubic-bezier(0.34, 1.56, 0.64, 1);  /* a brick landing on the stack */
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-hover: 0.12s;
+  --duration-state: 0.18s;
+  --duration-land: 0.22s;
+  --duration-fast: 0.12s;
+  --duration-snap: 0.18s;
+  --duration-base: 0.18s;
+  --duration-slow: 0.4s;
+}

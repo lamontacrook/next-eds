@@ -1,0 +1,253 @@
+/*
+ * Global styles — adopts the EDS Design System tokens, then layers the
+ * EDS-specific section/layout rules the design system's base.css doesn't cover.
+ */
+
+@import url('tokens/fonts.css');
+@import url('tokens/colors.css');
+@import url('tokens/typography.css');
+@import url('tokens/spacing.css');
+@import url('tokens/base.css');
+
+/* Hide until decorated (native EDS adds .appear via scripts.js; the Worker's
+   layout sets it server-side). */
+body {
+  display: none;
+}
+
+body.appear {
+  display: block;
+}
+
+/* Header/footer fragment blocks stay hidden until loaded (native EDS). */
+header .header,
+footer .footer {
+  visibility: hidden;
+}
+
+header .header[data-block-status="loaded"],
+footer .footer[data-block-status="loaded"] {
+  visibility: visible;
+}
+
+main > div {
+  margin: var(--space-l) var(--space-s);
+}
+
+main img {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+/* call-to-action buttons — a standalone emphasized link in default content becomes a button,
+   decorated server-side in lib/eds/buttons.js (**bold** → primary, *italic* → secondary).
+   Mirrors the hero CTA look; hover darkens the orange rather than shifting hue. */
+.button-wrapper {
+  margin: var(--space-m) 0;
+}
+
+a.button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7em 1.5em;
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+a.button.primary,
+a.button.accent {
+  background-color: var(--primary);
+  color: var(--primary-text-on);
+}
+
+a.button.primary:hover,
+a.button.accent:hover {
+  background-color: var(--primary-press);
+}
+
+a.button.secondary {
+  background-color: transparent;
+  color: var(--primary);
+  border: var(--border-width) solid var(--border-strong);
+}
+
+a.button.secondary:hover {
+  border-color: var(--primary);
+}
+
+/* sections */
+main > .section {
+  margin: var(--space-l) 0;
+}
+
+main > .section > div {
+  max-width: var(--content-width);
+  margin: auto;
+  padding: 0 var(--gutter);
+}
+
+main > .section:first-of-type {
+  margin-top: 0;
+}
+
+@media (width >= 900px) {
+  main > .section > div {
+    padding: 0 var(--gutter-wide);
+  }
+}
+
+/* section metadata tints */
+main .section.light,
+main .section.highlight {
+  background-color: var(--light-color);
+  margin: 0;
+  padding: var(--space-l) 0;
+}
+
+/* home page sections — Section Style "home-section" (authored) puts this class on the section;
+   the h2 heading is default content, styled here rather than baked into a block. Ported from
+   app/(site)/home/home.css's .home-section (spacing) + .section-heading (heading treatment).
+   The padding override replaces the generic section gutter above (which swaps 22px/64px at
+   900px) with home.css's own values at its own 640px breakpoint, on the same element, so the
+   two don't stack; margin: 0 replaces the generic inter-section margin so consecutive
+   home-sections keep home.css's flush padding-only rhythm. */
+main .section.home-section {
+  margin: 0;
+}
+
+main .section.home-section > div {
+  padding: 24px 22px;
+}
+
+main .section.home-section h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-content);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+@media (width >= 640px) {
+  main .section.home-section > div {
+    padding: 40px 64px;
+  }
+
+  main .section.home-section h2 {
+    font-size: 34px;
+  }
+}
+
+/* Section Style "lede" — a full-bleed band (background + hairline top/bottom) for the home's
+   single-paragraph lede, in the same spirit as .section.light/.highlight above. Ported from
+   app/(site)/home/home.css's .lede-band/.lede; the inner div gets its own gutter override for
+   the same reason as .home-section above. */
+main .section.lede {
+  margin: 0;
+  padding: 26px 0;
+  background-color: var(--surface-raised);
+  border-top: var(--hairline) solid var(--border);
+  border-bottom: var(--hairline) solid var(--border);
+}
+
+main .section.lede > div {
+  padding: 0 22px;
+}
+
+main .section.lede p {
+  margin: 0;
+  font-family: var(--font-content);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  text-wrap: pretty;
+}
+
+@media (width >= 640px) {
+  main .section.lede {
+    padding: 52px 0;
+    text-align: center;
+  }
+
+  main .section.lede > div {
+    padding: 0 64px;
+  }
+
+  main .section.lede p {
+    max-width: 62ch;
+    margin: 0 auto;
+    font-size: 25px;
+  }
+}
+
+/* Section Style "closing-cta" — a centered closing call-to-action row. Two emphasized links,
+   authored as default content, are decorated into a primary + secondary button (scripts.js's
+   decorateButtons / lib/eds/buttons.js); this lays them out as a centered, wrapping pair.
+   Used by the EDS-only /index-eds page as the static twin of the homepage's mobile dock CTAs. */
+main .section.closing-cta > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  align-items: center;
+  justify-content: center;
+}
+
+main .section.closing-cta .button-wrapper {
+  margin: 0;
+}
+
+/* full-bleed hero — breaks out of the content-width cap above so the background spans the
+   viewport, while padding keeps the content aligned to the centered content column. */
+main > .section > .hero {
+  max-width: none;
+  margin-inline: 0;
+  padding-block: var(--space-xl) var(--space-l);
+  padding-inline: max(var(--gutter), calc((100% - var(--content-width)) / 2));
+}
+
+/* the first hero on the page fills the viewport and slides under the fixed nav */
+main > .section:first-of-type:has(.hero) {
+  margin-top: calc(-1 * var(--nav-height));
+}
+
+main > .section:first-of-type .hero {
+  min-height: 92vh;
+  padding-top: calc(var(--space-2xl) + var(--nav-height));
+}
+
+@media (width >= 900px) {
+  main > .section > .hero {
+    padding-inline: max(var(--gutter-wide), calc((100% - var(--content-width)) / 2));
+  }
+}
+
+/* reveal-on-scroll for sections — applied only once PageEffects sets data-effects, so
+   content stays visible without JS (the JS lives at the page level in app/PageEffects.jsx). */
+html[data-effects="on"] main > .section.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+html[data-effects="on"] main > .section.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-effects="on"] main > .section.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

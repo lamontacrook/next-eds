@@ -1,0 +1,82 @@
+.cards > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
+  gap: var(--space-m);
+}
+
+.cards > ul > li {
+  border: var(--border-width) solid var(--border-color);
+  background-color: var(--surface-card);
+}
+
+.cards .cards-card-body {
+  margin: var(--space-s);
+}
+
+.cards .cards-card-image {
+  line-height: 0;
+}
+
+.cards > ul > li img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* metrics variant — big value + muted label on a soft slate fill */
+.cards.metrics > ul {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.cards.metrics > ul > li {
+  border: none;
+  border-radius: var(--radius-card);
+  background-color: var(--surface-fill);
+}
+
+.cards.metrics .cards-card-body p:first-child {
+  margin: 0;
+  font-size: 28px;
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-bold);
+}
+
+.cards.metrics .cards-card-body p:last-child {
+  margin: var(--space-2xs) 0 0;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+/* files variant — monospace filename chip + description */
+.cards.files > ul {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.cards.files > ul > li {
+  border: var(--border-width) solid var(--border-hairline);
+  border-radius: var(--radius-card);
+}
+
+.cards.files .cards-card-body p:first-child {
+  margin: 0;
+}
+
+.cards.files .cards-card-body p:first-child code {
+  display: inline-block;
+  background-color: var(--surface-fill);
+  color: var(--slate-700);
+  padding: 2px 8px;
+  border-radius: var(--radius-chip);
+  font-family: var(--fixed-font-family);
+  font-size: 0.9em;
+}
+
+.cards.files .cards-card-body p:last-child {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9em;
+  line-height: 1.5;
+}

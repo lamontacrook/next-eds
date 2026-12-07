@@ -1,0 +1,73 @@
+/* Stacked redesign color system — warm-neutral light palette (design_handoff_stacked_home).
+   New semantic tokens drive the redesigned surfaces; the legacy EDS/boilerplate names are
+   re-pointed to the new values so existing pages (/menu, /signin, EDS content) reskin without
+   renaming. Hairlines are 0.5px, not 1px. Orange fires ONCE per view. */
+
+:root {
+  /* ---- Redesign palette ---- */
+  --bg: #ece8e0;                       /* page canvas (warm ecru) */
+  --surface: #fcfaf6;                  /* cards, chips, panels */
+  --surface-raised: #f3efe8;           /* lede band, illustration wells, footer */
+  --nav-bg: rgba(241, 237, 230, 0.96); /* header (blurred 12px) */
+
+  --text-primary: #2a2520;             /* headings, body */
+  --text-secondary: #7a7065;           /* descriptions, mono ingredient labels */
+  --text-tertiary: #a89e90;            /* mono prices, footnotes, inactive tab labels */
+
+  --border: rgba(60, 45, 25, 0.10);        /* hairlines, card borders */
+  --border-strong: rgba(60, 45, 25, 0.16); /* secondary button / chip borders */
+
+  --primary: #ff7a00;                  /* THE one orange action + 3px accent strip */
+  --primary-text-on: #ffffff;          /* label on orange */
+  --primary-deep: #c25e00;             /* orange text on light (overlines, Special, ✓) */
+  --primary-press: #e56d00;            /* orange button darken on press */
+  --primary-tint: rgba(255, 122, 0, 0.10);        /* selected chip / badge fill */
+  --primary-tint-border: rgba(255, 122, 0, 0.34); /* badge / selected chip border */
+
+  --accent: #0e7c6f;                   /* links, inline → affordances */
+  --accent-hover: #0a6357;
+
+  --dot-grid: rgba(60, 40, 20, 0.07);  /* illustration well dots */
+
+  --focus-ring-shadow: 0 0 0 3px rgba(255, 122, 0, 0.30);
+
+  /* ---- Legacy EDS/boilerplate names re-pointed to the new palette ---- */
+  --background-color: var(--bg);
+  --light-color: var(--surface-raised);
+  --dark-color: #3a342e;
+  --text-color: var(--text-primary);
+
+  --slate-950: #2a2520;
+  --slate-700: #3a342e;
+  --slate-500: var(--text-secondary);
+  --slate-200: var(--border);
+  --slate-100: var(--surface-raised);
+  --border-color: var(--border);
+
+  --link-color: var(--accent);
+  --link-hover-color: var(--accent-hover);
+  --accent-blue: var(--primary);
+  --accent-blue-deep: var(--primary-press);
+  --accent-blue-soft: var(--primary-tint);
+
+  /* brand-* hooks used by existing blocks — re-pointed to orange primary */
+  --brand-punch: var(--primary);
+  --brand-punch-deep: var(--primary-press);
+  --brand-punch-soft: var(--primary-tint);
+  --brand-sun: var(--primary);
+  --brand-zest: #c6f24e; /* success/zest accent (callout.success) — missed in the palette re-point */
+  --on-punch: var(--primary-text-on);
+  --on-sun: var(--primary-text-on);
+
+  /* ---- Semantic aliases ---- */
+  --text-body: var(--text-primary);
+  --text-muted: var(--text-secondary);
+  --text-inverse: #ffffff;
+  --surface-page: var(--bg);
+  --surface-tint: var(--surface-raised);
+  --surface-card: var(--surface);
+  --surface-fill: var(--surface-raised);
+  --surface-dark: #2a2520;
+  --border-hairline: var(--border);
+  --focus-ring: var(--primary);
+}
