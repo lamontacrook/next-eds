@@ -1,4 +1,4 @@
 mountpoints:
   /:
-    url: https://content.da.live/AdobeDevXSC/next-eds/
+    url: https://content.da.live/lamontacrook/next-eds/
     type: markup
