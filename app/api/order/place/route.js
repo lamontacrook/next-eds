@@ -20,12 +20,9 @@ export async function POST(request) {
   const flags = await getFlags();
   if (user && flags.loyalty) {
     try {
-      const db = getDb();
-      await db.prepare('UPDATE users SET loyalty_stamps = loyalty_stamps + 1 WHERE id = ?')
-        .bind(user.id).run();
-      const orderId = crypto.randomUUID();
-      await db.prepare('INSERT INTO orders (id, user_id, status, pickup_time, subtotal_cents) VALUES (?, ?, ?, ?, ?)')
-        .bind(orderId, user.id, 'placed', pickupTime, totalCents).run();
+      const db = await getDb();
+      await db.addLoyaltyStamps(user.id, 1);
+      await db.placeOrder(user.id, { pickupTime, subtotalCents: totalCents });
       stampEarned = true;
     } catch {
       stampEarned = false;

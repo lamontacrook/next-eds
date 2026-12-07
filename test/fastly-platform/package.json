@@ -1,0 +1,12 @@
+{
+  "name": "next-eds-fastly-platform-test",
+  "private": true,
+  "type": "module",
+  "description": "Runs the lib/platform contract inside Fastly Compute (Viceroy) against [local_server] stores",
+  "scripts": {
+    "build": "js-compute-runtime src/index.mjs bin/main.wasm"
+  },
+  "devDependencies": {
+    "@fastly/js-compute": "^3.0.0"
+  }
+}

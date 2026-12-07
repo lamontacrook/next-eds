@@ -1,12 +1,18 @@
 import { revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
+import { getPlatform } from '../../../lib/platform/index.js';
+import { slugFromPath, surrogateKeysForPublishedPath } from '../../../lib/platform/cache.js';
 
-// On-demand revalidation endpoint. Clears Next's data cache for a page by its `page:<slug>`
-// tag so the next request re-renders from fresh content.
+// On-demand revalidation endpoint, called on publish. Two layers are cleared:
+//   1. Next's data cache, by `page:<slug>` tag (+ `catalog`), so the next render is fresh;
+//   2. the edge cache, by Fastly surrogate key (`page-<slug>`, + `catalog` / `site-config`),
+//      via the platform's purge (soft purge; see lib/platform/purge.js). No-op on Cloudflare.
 //
 // Intentionally unauthenticated so the AEM Sidekick can call it from the browser on Preview
 // (a client-side caller can't hold a secret). This only forces a cache refresh — no data is
-// exposed — so the worst case is extra origin fetches. CORS is open for the same reason.
+// exposed — and purges are soft (serve-stale while refetching), so the worst case is extra
+// origin fetches. CORS is open for the same reason. The purge token never leaves the server: it
+// is read from the platform's secret store (FASTLY_PURGE_TOKEN).
 //
 //   POST /api/revalidate?slug=getting-started      (query param — used by the Sidekick hook)
 //   POST /api/revalidate  { "slug": "getting-started" }   (JSON body — used by the workflow)
@@ -33,8 +39,8 @@ export async function POST(request) {
     }
   }
 
-  const normalized = slug.replace(/^\/+|\/+$/g, '');
-  const tag = `page:${normalized || 'index'}`;
+  const normalized = slugFromPath(String(slug));
+  const tag = `page:${normalized}`;
   revalidateTag(tag);
 
   // The catalog (menu items + the ingredients block) is cached under its own tag so both
@@ -45,5 +51,15 @@ export async function POST(request) {
     tags.push('catalog');
   }
 
-  return NextResponse.json({ ok: true, revalidated: tags, now: Date.now() }, { headers: CORS });
+  const keys = surrogateKeysForPublishedPath(normalized);
+  let purge;
+  try {
+    purge = await (await getPlatform()).purge(keys);
+  } catch (err) {
+    purge = { ok: false, error: String(err?.message || err) };
+  }
+
+  return NextResponse.json({
+    ok: true, revalidated: tags, purged: keys, purge, now: Date.now(),
+  }, { headers: CORS });
 }

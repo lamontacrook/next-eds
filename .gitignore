@@ -36,3 +36,6 @@ app-builder/.aio
 app-builder/*.json
 !app-builder/package.json
 !app-builder/package-lock.json
+
+# Generated Fastly local_server KV seed (npm run fastly:seed:local)
+fastly/local/app_kv.json

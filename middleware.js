@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server';
+import { SESSION_COOKIE, cacheHeadersFor, slugFromPath } from './lib/platform/cache.js';
 
-// Tag each rendered page response with a deterministic Cloudflare cache tag derived from
-// the URL: `page:<slug>`. This mirrors the Next data-cache tags set in lib/eds/fetch.js,
-// so EDS push invalidation (purge-by-cache-tag on the BYO Cloudflare CDN) and the
-// /api/revalidate endpoint both target the same key when an author publishes.
+// Tag each rendered page response for the edge cache (lib/platform/cache.js):
+//   Surrogate-Key: page-<slug> site-config flags [catalog]   — Fastly purge-by-key
+//   Surrogate-Control: edge TTL for anonymous visitors; no-store when signed in
+//   Cache-Tag: page:<slug>   — legacy Cloudflare tag for EDS push invalidation (until T4.2)
+// /api/revalidate purges the same keys on publish. These mirror the Next data-cache tags set in
+// lib/eds/fetch.js.
 //
 // Also guards /account: a request with no session cookie is redirected to /signin. This checks
 // cookie PRESENCE only (Middleware runs in the Edge runtime, where a KV lookup per request would
@@ -12,11 +15,8 @@ import { NextResponse } from 'next/server';
 // local cart (see lib/order/OrderProvider.jsx) viewable without signing in. See
 // docs/superpowers/specs/2026-08-13-stacked-demo-design.md §3.2.
 //
-// SESSION_COOKIE is duplicated from lib/session.js rather than imported: that module pulls in
-// @opennextjs/cloudflare and next/headers, and Middleware's Edge runtime is a known place for
-// that kind of import to break the bundle even when nothing in it is actually called. Keep
-// this literal in sync with lib/session.js's SESSION_COOKIE export.
-const SESSION_COOKIE = 'stacked_session'; // keep in sync with lib/session.js
+// SESSION_COOKIE comes from lib/platform/cache.js, which is pure (no platform / next/headers
+// imports) and therefore safe in Middleware's Edge runtime.
 const GUARDED_PREFIXES = ['/account'];
 
 export function middleware(request) {
@@ -28,8 +28,9 @@ export function middleware(request) {
   }
 
   const { pathname } = request.nextUrl;
+  const hasSession = Boolean(request.cookies.get(SESSION_COOKIE));
   const isGuarded = GUARDED_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
-  if (isGuarded && !request.cookies.get(SESSION_COOKIE)) {
+  if (isGuarded && !hasSession) {
     const url = request.nextUrl.clone();
     url.pathname = '/signin';
     url.searchParams.set('from', pathname);
@@ -37,8 +38,9 @@ export function middleware(request) {
   }
 
   const res = NextResponse.next();
-  const slug = request.nextUrl.pathname.replace(/^\/+|\/+$/g, '') || 'index';
-  res.headers.set('Cache-Tag', `page:${slug}`);
+  Object.entries(cacheHeadersFor(pathname, { hasSession }))
+    .forEach(([name, value]) => res.headers.set(name, value));
+  res.headers.set('Cache-Tag', `page:${slugFromPath(pathname)}`);
   return res;
 }
 
